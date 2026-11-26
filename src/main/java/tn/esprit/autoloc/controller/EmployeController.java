@@ -15,6 +15,8 @@ import java.util.List;
 public class EmployeController {
     private final IEmployeService employeService;
 
+    // ── CRUD de base ──
+
     @PostMapping
     public ResponseEntity<Employe> create(@RequestBody Employe employe) {
         Employe created = employeService.addEmploye(employe);
@@ -44,5 +46,21 @@ public class EmployeController {
         if (employeService.findEmployeById(id) == null) return ResponseEntity.notFound().build();
         employeService.deleteEmploye(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // ── Affectation / Désaffectation ──
+
+    // PUT /employes/{idEmploye}/desaffecter
+    @PutMapping("/{idEmploye}/desaffecter")
+    public ResponseEntity<Employe> desaffecterEmploye(@PathVariable Long idEmploye) {
+        Employe result = employeService.desaffecterEmploye(idEmploye);
+        return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
+    }
+
+    // PUT /employes/{idEmploye}/affecter-agence/{idAgence}
+    @PutMapping("/{idEmploye}/affecter-agence/{idAgence}")
+    public ResponseEntity<Employe> affecterEmploye(@PathVariable Long idEmploye, @PathVariable Long idAgence) {
+        Employe result = employeService.affecterEmploye(idEmploye, idAgence);
+        return result == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(result);
     }
 }

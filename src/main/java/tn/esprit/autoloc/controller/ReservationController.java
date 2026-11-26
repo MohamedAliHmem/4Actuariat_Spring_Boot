@@ -1,12 +1,14 @@
 package tn.esprit.autoloc.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.net.URI;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -14,6 +16,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ReservationController {
     private final IReservationService reservationService;
+
+    // ── CRUD de base ──
 
     @PostMapping
     public ResponseEntity<Reservation> create(@RequestBody Reservation reservation) {
@@ -44,5 +48,21 @@ public class ReservationController {
         if (reservationService.findReservationById(id) == null) return ResponseEntity.notFound().build();
         reservationService.deleteReservation(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // ── Partie V – Dates ──
+
+    // 14 – GET /reservations/search/date-debut-after?date=2025-01-01
+    @GetMapping("/search/date-debut-after")
+    public List<Reservation> findByDateDebutAfter(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateDebutAfter(date);
+    }
+
+    // 15 – GET /reservations/search/date-fin-before?date=2025-12-31
+    @GetMapping("/search/date-fin-before")
+    public List<Reservation> findByDateFinBefore(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateFinBefore(date);
     }
 }

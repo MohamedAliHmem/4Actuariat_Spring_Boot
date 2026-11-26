@@ -15,6 +15,8 @@ import java.util.List;
 public class AgenceController {
     private final IAgenceService agenceService;
 
+    // ── CRUD de base ──
+
     @PostMapping
     public ResponseEntity<Agence> create(@RequestBody Agence agence) {
         Agence created = agenceService.addAgence(agence);
@@ -44,5 +46,21 @@ public class AgenceController {
         if (agenceService.findAgenceById(id) == null) return ResponseEntity.notFound().build();
         agenceService.deleteAgence(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // ── Partie I – Recherches simples ──
+
+    // 4 – GET /agences/search/ville?ville=Tunis
+    @GetMapping("/search/ville")
+    public List<Agence> findByVille(@RequestParam String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    // ── Partie II – Recherches partielles ──
+
+    // 7 – GET /agences/search/nom-ending?nom=Auto
+    @GetMapping("/search/nom-ending")
+    public List<Agence> findByNomEndingWith(@RequestParam String nom) {
+        return agenceService.findByNomEndingWith(nom);
     }
 }

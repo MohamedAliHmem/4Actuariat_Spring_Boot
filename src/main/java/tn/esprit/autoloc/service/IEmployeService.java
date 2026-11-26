@@ -14,4 +14,9 @@ public interface IEmployeService {
     Employe findEmployeById(Long idEmploye);
 
     List<Employe> findAllEmployes();
+
+    // Affectation / Désaffectation
+    Employe desaffecterEmploye(Long idEmploye);
+
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

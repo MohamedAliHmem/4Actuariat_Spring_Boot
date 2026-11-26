@@ -6,6 +6,7 @@ import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repository.MaintenanceRepository;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -36,5 +37,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public List<Maintenance> findAllMaintenances() {
         return maintenanceRepository.findAll();
+    }
+
+    // ── Partie V ──
+
+    @Override
+    public List<Maintenance> findByDateFinBetween(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

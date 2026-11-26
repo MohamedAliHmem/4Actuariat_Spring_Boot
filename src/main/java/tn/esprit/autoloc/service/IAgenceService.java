@@ -14,4 +14,10 @@ public interface IAgenceService {
     Agence findAgenceById(Long idAgence);
 
     List<Agence> findAllAgences();
+
+    // Partie I
+    List<Agence> findByVille(String ville);
+
+    // Partie II
+    List<Agence> findByNomEndingWith(String nom);
 }
